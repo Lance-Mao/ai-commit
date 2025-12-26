@@ -1,9 +1,9 @@
 {
-  "name": "ai-commit-message-generator",
-  "displayName": "AI Commit Message Generator",
-  "description": "Generate conventional commit messages using AI (Claude/OpenAI)",
+  "name": "smart-ai-commit",
+  "displayName": "Smart AI Commit",
+  "description": "Intelligent commit message generator with multi-language support powered by Claude and OpenAI",
   "version": "0.1.0",
-  "publisher": "your-publisher-name",
+  "publisher": "LanceMao",
   "author": {
     "name": "Lance Mao"
   },
@@ -16,6 +16,7 @@
     "url": "https://github.com/Lance-Mao/ai-commit/issues"
   },
   "homepage": "https://github.com/Lance-Mao/ai-commit#readme",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.85.0"
   },

@@ -6,7 +6,9 @@
       "Bash(dir:*)",
       "Bash(npm install:*)",
       "Bash(vsce package:*)",
-      "Bash(npm run package:*)"
+      "Bash(npm run package:*)",
+      "Bash(cat:*)",
+      "Bash(vsce publish)"
     ]
   }
 }
