@@ -1,0 +1,131 @@
+{
+  "name": "ai-commit-message-generator",
+  "displayName": "AI Commit Message Generator",
+  "description": "Generate conventional commit messages using AI (Claude/OpenAI)",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "author": {
+    "name": "Your Name"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/vscode-plug"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/vscode-plug/issues"
+  },
+  "homepage": "https://github.com/your-username/vscode-plug#readme",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "commit",
+    "ai",
+    "claude",
+    "openai",
+    "conventional commits"
+  ],
+  "activationEvents": [
+    "onCommand:aiCommit.generate"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCommit.generate",
+        "title": "AI: Generate Commit Message",
+        "icon": "$(sparkle)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "aiCommit.generate",
+          "group": "navigation",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Commit Message Generator",
+      "properties": {
+        "aiCommit.provider": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "openai"
+          ],
+          "default": "claude",
+          "description": "AI service provider to use"
+        },
+        "aiCommit.claudeApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Claude API Key (get from https://console.anthropic.com/)"
+        },
+        "aiCommit.claudeModel": {
+          "type": "string",
+          "default": "claude-3-5-sonnet-20241022",
+          "description": "Claude model to use (e.g., claude-3-5-sonnet-20241022, claude-3-opus-20240229, claude-3-sonnet-20240229, claude-3-haiku-20240307)"
+        },
+        "aiCommit.claudeBaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Custom Claude API base URL (leave empty for official API, e.g., https://your-proxy.com/v1)"
+        },
+        "aiCommit.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key (get from https://platform.openai.com/)"
+        },
+        "aiCommit.openaiModel": {
+          "type": "string",
+          "default": "gpt-4-turbo-preview",
+          "description": "OpenAI model to use (e.g., gpt-4-turbo-preview, gpt-4, gpt-4o, gpt-3.5-turbo)"
+        },
+        "aiCommit.openaiBaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Custom OpenAI API base URL (leave empty for official API, e.g., https://your-proxy.com/v1)"
+        },
+        "aiCommit.maxDiffSize": {
+          "type": "number",
+          "default": 50000,
+          "description": "Maximum diff size in characters (to avoid excessive API costs)"
+        },
+        "aiCommit.enableLogging": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable debug logging to output channel"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "openai": "^4.20.0"
+  }
+}
