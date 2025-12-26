@@ -5,18 +5,17 @@
   "version": "0.1.0",
   "publisher": "your-publisher-name",
   "author": {
-    "name": "Your Name"
+    "name": "Lance Mao"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/vscode-plug"
+    "url": "https://github.com/Lance-Mao/ai-commit"
   },
   "bugs": {
-    "url": "https://github.com/your-username/vscode-plug/issues"
+    "url": "https://github.com/Lance-Mao/ai-commit/issues"
   },
-  "homepage": "https://github.com/your-username/vscode-plug#readme",
-  "icon": "icon.png",
+  "homepage": "https://github.com/Lance-Mao/ai-commit#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -104,6 +103,31 @@
           "type": "boolean",
           "default": false,
           "description": "Enable debug logging to output channel"
+        },
+        "aiCommit.language": {
+          "type": "string",
+          "enum": [
+            "English",
+            "中文",
+            "日本語",
+            "한국어",
+            "Français",
+            "Deutsch",
+            "Español",
+            "Custom"
+          ],
+          "default": "English",
+          "description": "Language for generated commit messages"
+        },
+        "aiCommit.customLanguage": {
+          "type": "string",
+          "default": "",
+          "description": "Custom language name (only used when language is set to 'Custom')"
+        },
+        "aiCommit.detailedMessage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Generate detailed commit message with body listing all changes (default: true)"
         }
       }
     }
@@ -114,7 +138,9 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src --ext ts",
-    "test": "node ./out/test/runTest.js"
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
   },
   "devDependencies": {
     "@types/vscode": "^1.85.0",

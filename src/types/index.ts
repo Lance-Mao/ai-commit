@@ -19,4 +19,7 @@ export interface AIConfig {
   openaiBaseUrl?: string;
   maxDiffSize?: number;
   enableLogging?: boolean;
+  language?: string;
+  customLanguage?: string;
+  detailedMessage?: boolean;
 }

@@ -9,6 +9,8 @@ English | [简体中文](./README.zh-CN.md)
 - Automatically analyzes git staged changes (diff)
 - Generates commit messages following [Conventional Commits](https://www.conventionalcommits.org/) specification
 - Supports multiple AI providers: Claude and OpenAI
+- Supports official API and proxy API
+- 🌍 **Multi-language support**: Generate commit messages in Chinese, English, Japanese, Korean, and more
 - Direct integration with VS Code's Source Control panel
 - Configurable models and parameters
 
@@ -64,6 +66,13 @@ Before using the extension, you need to configure your AI provider and API key:
 - **OpenAI Base URL**: Custom OpenAI API base URL (for proxy services)
 - **Max Diff Size**: Maximum diff size in characters (default: 50000)
 - **Enable Logging**: Enable debug logging to output channel (default: false)
+- **Language**: Choose the language for generated commit messages (default: English)
+  - Available: English, 中文 (Chinese), 日本語 (Japanese), 한국어 (Korean), Français (French), Deutsch (German), Español (Spanish)
+  - Select "Custom" to enter any language name
+- **Custom Language**: Manually enter language name when Language is set to "Custom" (e.g., Русский, Português, etc.)
+- **Detailed Message**: Generate detailed commit message with body listing all changes (default: enabled)
+  - Enabled: Generates a complete commit with title and detailed body, **grouped by functional changes**, describing what each feature does and which files are involved
+  - Disabled: Only generates a brief title line
 
 ### Example Configuration
 
@@ -116,6 +125,25 @@ Or using latest Claude model:
 }
 ```
 
+**Generate commit messages in Chinese:**
+```json
+{
+  "aiCommit.provider": "claude",
+  "aiCommit.claudeApiKey": "your-api-key",
+  "aiCommit.language": "中文"
+}
+```
+
+**Use custom language (e.g., Russian):**
+```json
+{
+  "aiCommit.provider": "openai",
+  "aiCommit.openaiApiKey": "your-api-key",
+  "aiCommit.language": "Custom",
+  "aiCommit.customLanguage": "Русский"
+}
+```
+
 ## Usage
 
 1. Make changes to your code
@@ -137,8 +165,54 @@ Or using latest Claude model:
 
 The extension generates commit messages in this format:
 
+### Brief Mode
+
 ```
 <type>(<scope>): <description>
+```
+
+### Detailed Mode (Default)
+
+```
+<type>(<scope>): <brief summary>
+
+<blank line>
+- High-level description of feature/capability 1
+- High-level description of feature/capability 2
+- High-level description of feature/capability 3
+```
+
+**Important guidelines:**
+- ✅ Describe what **CAPABILITY/FEATURE** was added from USER/DEVELOPER perspective
+- ✅ Each bullet = ONE complete **feature/capability**
+- ✅ Focus on **WHAT was done**, not **which files changed**
+- ❌ DO NOT list file names as bullet points
+- ❌ DO NOT include implementation details
+- Target: 3-5 major feature points
+
+### Example Comparison
+
+**Brief mode (`aiCommit.detailedMessage: false`):**
+```
+feat(auth): add user login functionality
+```
+
+**Detailed mode (`aiCommit.detailedMessage: true`, default):**
+```
+feat(auth): implement complete user authentication system
+
+- Implement user login and registration with JWT token-based authentication
+- Add password encryption and secure session management
+- Create global authentication state management accessible throughout the app
+```
+
+**Example for more complex scenarios:**
+```
+feat(payment): add payment processing capabilities
+
+- Integrate Stripe payment gateway with support for credit cards and digital wallets
+- Implement transaction history tracking and receipt generation
+- Add refund and dispute handling workflows
 ```
 
 ### Types

@@ -10,6 +10,7 @@
 - 📝 生成符合 [Conventional Commits](https://www.conventionalcommits.org/) 规范的 commit 信息
 - 🤖 支持多个 AI 服务提供商：Claude 和 OpenAI
 - 🔌 支持官方 API 和中转 API
+- 🌍 **支持多语言**：可生成中文、英文、日语、韩语等多种语言的 commit message
 - 🎯 直接集成到 VS Code 源代码管理面板
 - ⚙️ 可配置模型和参数
 
@@ -65,6 +66,13 @@ code --install-extension ai-commit-message-generator-0.1.0.vsix
 - **OpenAI Base URL**：自定义 OpenAI API 地址（用于中转服务）
 - **最大 Diff 大小**：最大 diff 字符数（默认：50000）
 - **启用日志**：启用调试日志到输出面板（默认：false）
+- **语言设置**：选择生成 commit message 的语言（默认：English）
+  - 支持：English（英语）、中文、日本語（日语）、한국어（韩语）、Français（法语）、Deutsch（德语）、Español（西班牙语）
+  - 选择 "Custom" 可以输入任意语言名称
+- **自定义语言**：当语言设置为 "Custom" 时，手动输入语言名称（如：Русский、Português 等）
+- **详细 Commit 信息**：生成包含详细正文的 commit message（默认：开启）
+  - 开启时：生成包含标题和详细正文的完整 commit，**按功能点分组**列出所有变更，每个功能点说明实现了什么以及涉及的文件
+  - 关闭时：仅生成简短的标题行
 
 ### 配置示例
 
@@ -117,6 +125,25 @@ code --install-extension ai-commit-message-generator-0.1.0.vsix
 }
 ```
 
+**生成中文 commit message：**
+```json
+{
+  "aiCommit.provider": "claude",
+  "aiCommit.claudeApiKey": "your-api-key",
+  "aiCommit.language": "中文"
+}
+```
+
+**使用自定义语言（如俄语）：**
+```json
+{
+  "aiCommit.provider": "openai",
+  "aiCommit.openaiApiKey": "your-api-key",
+  "aiCommit.language": "Custom",
+  "aiCommit.customLanguage": "Русский"
+}
+```
+
 ## 使用方法
 
 1. 在项目中修改代码
@@ -138,8 +165,54 @@ code --install-extension ai-commit-message-generator-0.1.0.vsix
 
 插件生成的 commit 信息格式如下：
 
+### 简短模式
+
 ```
 <类型>(<范围>): <描述>
+```
+
+### 详细模式（默认）
+
+```
+<类型>(<范围>): <简短描述>
+
+<空行>
+- 功能特性1的高层次描述
+- 功能特性2的高层次描述
+- 功能特性3的高层次描述
+```
+
+**重要说明：**
+- ✅ 从**用户/开发者角度**描述添加了什么**能力/功能**
+- ✅ 每个点应该是一个**完整的功能特性**
+- ✅ 关注**做了什么**，而不是**改了什么文件**
+- ❌ 不要列举文件名作为要点
+- ❌ 不要太详细的实现细节
+- 目标：3-5 个主要功能点
+
+### 示例对比
+
+**简短模式（`aiCommit.detailedMessage: false`）：**
+```
+feat(auth): 添加用户登录功能
+```
+
+**详细模式（`aiCommit.detailedMessage: true`，默认）：**
+```
+feat(auth): 实现完整的用户认证系统
+
+- 实现用户登录和注册功能，支持基于 JWT 的 token 认证机制
+- 添加密码加密和安全的会话管理功能
+- 创建全局认证状态管理，可在整个应用中访问用户状态
+```
+
+**更复杂场景的示例：**
+```
+feat(payment): 添加支付处理功能
+
+- 集成 Stripe 支付网关，支持信用卡和数字钱包支付
+- 实现交易历史记录追踪和收据生成功能
+- 添加退款和纠纷处理工作流
 ```
 
 ### 类型说明

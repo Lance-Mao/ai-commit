@@ -21,7 +21,10 @@ export function getConfig(): AIConfig {
     openaiModel: config.get<string>('openaiModel', 'gpt-4-turbo-preview'),
     openaiBaseUrl: config.get<string>('openaiBaseUrl', ''),
     maxDiffSize: config.get<number>('maxDiffSize', 50000),
-    enableLogging: config.get<boolean>('enableLogging', false)
+    enableLogging: config.get<boolean>('enableLogging', false),
+    language: config.get<string>('language', 'English'),
+    customLanguage: config.get<string>('customLanguage', ''),
+    detailedMessage: config.get<boolean>('detailedMessage', true)
   };
 }
 
@@ -36,4 +39,15 @@ export function validateConfig(): { valid: boolean; error?: string } {
   }
 
   return { valid: true };
+}
+
+export function getCommitLanguage(): string {
+  const config = getConfig();
+  const language = config.language || 'English';
+
+  if (language === 'Custom') {
+    return config.customLanguage || 'English';
+  }
+
+  return language;
 }
